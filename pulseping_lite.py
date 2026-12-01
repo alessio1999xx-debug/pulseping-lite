@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """pulseping-lite: check one URL or host:port and its TLS certificate expiry.
 
-Free, MIT-licensed, reduced version of PulsePing CLI (https://py-forge.com).
+Free, MIT-licensed, reduced version of PulsePing CLI:
+https://py-forge.com/products/pulseping-cli?utm_source=github&utm_medium=cli&utm_campaign=pulseping-lite
 Standard library only. Python 3.9+.
 
 Exit codes: 0 = up (and certificate not close to expiry), 1 = down or certificate
@@ -20,8 +21,12 @@ import time
 import urllib.parse
 from typing import Any, Dict, Optional, Tuple
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 USER_AGENT = f"pulseping-lite/{VERSION}"
+PRO_URL = (
+    "https://py-forge.com/products/pulseping-cli"
+    "?utm_source=github&utm_medium=cli&utm_campaign=pulseping-lite"
+)
 
 
 def parse_target(target: str) -> Tuple[str, str, int, str]:
@@ -114,7 +119,9 @@ def check(target: str, timeout: float = 5.0, warn_days: int = 14, verify: bool =
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="pulseping-lite",
-        description="Check one URL or host:port, and report days until its TLS certificate expires.")
+        description="Check one URL or host:port, and report days until its TLS certificate expires.",
+        epilog="Full version (many monitors in one config file):\n" + PRO_URL,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("target", help="https://example.com/health, http://host:8080, or host:port")
     p.add_argument("--warn-days", type=int, default=14, help="fail when the certificate expires sooner (default 14)")
     p.add_argument("--timeout", type=float, default=5.0, help="seconds (default 5)")

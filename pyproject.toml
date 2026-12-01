@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pulseping-lite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Uptime monitor and TLS certificate expiry check in one stdlib-only Python CLI."
 readme = "README.md"
 license = "MIT"
